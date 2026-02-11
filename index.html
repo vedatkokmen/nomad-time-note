@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nomad Time Note — Manual Time Logs That Clients Accept</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <span class="badge">Digital nomads · Freelance workflows</span>
+        <h1>Nomad Time Note</h1>
+        <p>Turn messy manual hours into a clean log + client update in 60 seconds.</p>
+      </div>
+      <div class="hero-card">
+        <div>
+          <h3>Why this exists</h3>
+          <ul>
+            <li>Manual time feels sketchy if it’s vague.</li>
+            <li>Time trackers miss “thinking” and async work.</li>
+            <li>Clients want clarity, not drama.</li>
+          </ul>
+        </div>
+        <div class="mini">One page. No account. Copy + send.</div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>1) Add your raw notes</h2>
+        <form id="logForm">
+          <label>
+            Project / Client
+            <input type="text" id="project" placeholder="Acme Web Revamp" required />
+          </label>
+          <div class="row">
+            <label>
+              Date
+              <input type="date" id="date" required />
+            </label>
+            <label>
+              Timezone
+              <input type="text" id="timezone" placeholder="UTC+8 (Bali)" required />
+            </label>
+          </div>
+          <label>
+            Time blocks (one per line)
+            <textarea id="blocks" rows="5" placeholder="09:30–11:00 Research + audit&#10;11:15–12:10 Drafted fixes for hero + CTA&#10;13:00–13:45 Client call + notes" required></textarea>
+          </label>
+          <label>
+            Outputs shipped
+            <textarea id="outputs" rows="3" placeholder="• Audit summary doc&#10;• 3 hero variants&#10;• Call notes + decisions" required></textarea>
+          </label>
+          <label>
+            Blockers / async wait
+            <textarea id="blockers" rows="2" placeholder="Waiting on brand assets + copy approvals"></textarea>
+          </label>
+          <label>
+            Next steps (if any)
+            <textarea id="nextSteps" rows="2" placeholder="Finalize hero copy, implement section 2 layout, ship staging link"></textarea>
+          </label>
+          <button type="submit">Generate time log</button>
+          <p class="error" id="formError"></p>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>2) Client-ready outputs</h2>
+        <div class="output">
+          <div class="output-header">
+            <h3>Manual Time Log</h3>
+            <button class="ghost" data-copy="timeLog">Copy</button>
+          </div>
+          <pre id="timeLog" class="output-box">Fill the form to generate your log.</pre>
+        </div>
+        <div class="output">
+          <div class="output-header">
+            <h3>Client Update Message</h3>
+            <button class="ghost" data-copy="clientUpdate">Copy</button>
+          </div>
+          <pre id="clientUpdate" class="output-box">Your client update will appear here.</pre>
+        </div>
+        <div class="tips">
+          <h4>Pro tip for nomads</h4>
+          <p>Include your timezone and exact outputs. It boosts trust when you’re async and traveling.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Built for digital nomads who bill fairly without the tracker drama.</span>
+      <span>Single workflow · No sign-up · Works on mobile</span>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
